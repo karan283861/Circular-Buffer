@@ -32,7 +32,8 @@ public:
 	{
 		if (index >= size_)
 		{
-			throw std::out_of_range("");
+			throw std::out_of_range(std::string(__FUNCTION__) + ": index: " + std::to_string(index) +
+									" out of range (size: " + std::to_string(size_) + ")");
 		}
 
 		size_t internal_index{back_index_ - 1 - index};
