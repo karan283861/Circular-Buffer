@@ -2,7 +2,7 @@
 
 #include <array>
 
-template <typename Element, size_t Capacity, bool PerformErrorChecks = true>
+template <typename Element, size_t Capacity, bool PerformErrorChecks = false>
 class CircularBuffer
 {
 	private:
@@ -26,6 +26,11 @@ class CircularBuffer
 
 	Element* At(const size_t &index)
 	{
+		if constexpr (PerformErrorChecks)
+		{
+			assert(index < size_);
+		}
+
 		if (index >= size_)
 		{
 			return nullptr;
@@ -36,6 +41,11 @@ class CircularBuffer
 
 	Element &operator[](const size_t &index)
 	{
+		if constexpr (PerformErrorChecks)
+		{
+			assert(index < size_);
+		}
+
 		auto last_write_index{write_index_ > 0 ? (write_index_ - 1) : (Capacity - 1)};
 		auto internal_index{last_write_index - index};
 		if (index > last_write_index)
